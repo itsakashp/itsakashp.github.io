@@ -19,6 +19,7 @@ export function polaroid(hero, onclick) {
 }
 
 const SITES = {
+  'techlegends.onrender.com': 'Tech Legends',
   'open.spotify.com': 'Spotify',
   'music.apple.com': 'Apple Music',
   'soundcloud.com': 'SoundCloud',

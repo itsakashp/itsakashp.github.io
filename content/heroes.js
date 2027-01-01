@@ -2,6 +2,7 @@
 //
 //   why     Why this person matters to you, in your own words. With null, nothing is shown.
 //   quote   A short line of theirs that you come back to.
+//   link    Where to read more, such as their page on Tech Legends.
 //   photo   An image in assets/img/. With null, the site draws a portrait.
 //   credit  Who took the photo, and its licence. Links work here: [name](https://...).
 //           Use photos you're allowed to share. Wikimedia Commons lists the licence of each one.
@@ -20,7 +21,7 @@ export default [
     why: null,
     photo: 'assets/img/heroes/ken-thompson.jpg',
     credit: 'Photo: [A.C.Diller](https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)',
-    link: 'https://en.wikipedia.org/wiki/Ken_Thompson',
+    link: 'https://techlegends.onrender.com/legends/ken-thompson',
     pinned: true,
   },
   {
@@ -29,7 +30,7 @@ export default [
     why: null,
     photo: 'assets/img/heroes/alan-turing.jpg',
     credit: 'Photo: [Elliott & Fry, 1951](https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg), public domain',
-    link: 'https://en.wikipedia.org/wiki/Alan_Turing',
+    link: 'https://techlegends.onrender.com/legends/alan-turing',
     pinned: true,
   },
   {
@@ -38,7 +39,7 @@ export default [
     why: null,
     photo: 'assets/img/heroes/bjarne-stroustrup.jpg',
     credit: 'Photo: [Victor Zavyalov, ICPCNews](https://commons.wikimedia.org/wiki/File:Bjarne_Stroustrup_%282013%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
-    link: 'https://en.wikipedia.org/wiki/Bjarne_Stroustrup',
+    link: 'https://techlegends.onrender.com/legends/bjarne-stroustrup',
     pinned: true,
   },
   {
@@ -47,7 +48,7 @@ export default [
     why: null,
     photo: 'assets/img/heroes/linus-torvalds.jpg',
     credit: 'Photo: [Krd, cropped by Von Sprat](https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)',
-    link: 'https://en.wikipedia.org/wiki/Linus_Torvalds',
+    link: 'https://techlegends.onrender.com/legends/linus-torvalds',
     pinned: false,
   },
   {
@@ -65,7 +66,7 @@ export default [
     why: null,
     photo: 'assets/img/heroes/dennis-ritchie.jpg',
     credit: 'Photo: [Denise Panyik-Dale](https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_2011.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
-    link: 'https://en.wikipedia.org/wiki/Dennis_Ritchie',
+    link: 'https://techlegends.onrender.com/legends/dennis-ritchie',
     pinned: false,
   },
 ];
