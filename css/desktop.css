@@ -1,0 +1,1153 @@
+:root {
+  --bar: 38px; /* Title bar height, also set in js/windows.js. */
+  --dock-space: 86px; /* Room the dock needs at the bottom. */
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* ---------- Wallpaper ---------- */
+
+#wallpaper {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
+  background: var(--sky-top);
+}
+
+#wallpaper svg {
+  width: 100%;
+  height: 100%;
+}
+
+#wallpaper stop,
+#wallpaper path,
+#wallpaper circle {
+  transition:
+    fill 0.9s,
+    stop-color 0.9s;
+}
+
+.sky-top {
+  stop-color: var(--sky-top);
+}
+.sky-mid {
+  stop-color: var(--sky-mid);
+}
+.sky-low {
+  stop-color: var(--sky-low);
+}
+.glow {
+  stop-color: var(--glow);
+}
+
+.stars {
+  fill: #fff;
+  opacity: var(--stars);
+  transition: opacity 0.9s;
+}
+
+/* The sun or moon travels to its place when the theme changes. */
+.disc {
+  transform: translateY(var(--disc-y));
+  transition: transform 1.2s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.disc-face {
+  fill: var(--disc);
+}
+
+.ridge-1 {
+  fill: var(--ridge-1);
+}
+.ridge-2 {
+  fill: var(--ridge-2);
+}
+.ridge-3 {
+  fill: var(--ridge-3);
+}
+.ridge-4 {
+  fill: var(--ridge-4);
+}
+.ridge-5 {
+  fill: var(--ridge-5);
+}
+.shade {
+  fill: var(--shade);
+  opacity: 0.34;
+}
+.snow {
+  fill: var(--snow);
+  opacity: 0.62;
+}
+
+/* ---------- Things on the wallpaper ---------- */
+
+#home {
+  position: fixed;
+  inset: 0 0 var(--dock-space);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 450px);
+  gap: 32px;
+  padding: 28px 36px 0;
+}
+
+.stage {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 0;
+}
+
+/* As wide as the terminal that opens over it, so nothing peeks out from behind. */
+.intro {
+  width: min(100%, 840px);
+  margin-bottom: 24vh; /* Keeps the words on the sky, above the mountains. */
+  padding-inline: 56px;
+  color: var(--sky-ink);
+  container-type: inline-size;
+}
+
+/* Shrinks for long names, so the longest word (--letters) always fits on one line. */
+.intro h1 {
+  font-size: min(9.5rem, 100cqi / (var(--letters, 5) * 0.62));
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.intro-title {
+  margin-top: 16px;
+  font-size: 1.25rem;
+  text-wrap: balance;
+}
+
+.intro-words {
+  display: none; /* The terminal says this on larger screens. */
+}
+
+.phone-bar,
+.app-grid {
+  display: none;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  align-items: center;
+  gap: 24px 18px;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.pinned {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  justify-items: center;
+  gap: 22px 18px;
+}
+
+.polaroid {
+  position: relative;
+  display: block;
+  width: min(100%, 21vh);
+  padding: 9px 9px 0;
+  background: var(--frame);
+  color: var(--frame-ink);
+  box-shadow: var(--lift);
+  transform: translateX(var(--nudge, 0)) rotate(var(--tilt, 0deg));
+  transition: transform 0.18s;
+}
+
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 7px);
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.6) 0 16%, transparent 20%), var(--pin);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.4);
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: translateX(var(--nudge, 0)) scale(1.04);
+}
+
+.polaroid-photo {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.polaroid-photo > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%; /* Faces are usually near the top of a photo. */
+}
+
+.polaroid-name {
+  display: block;
+  padding: 7px 0 9px;
+  font: 500 0.75rem/1.35 var(--mono);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  position: relative;
+  padding: 14px 16px 14px;
+  background: var(--note);
+  color: var(--note-ink);
+  box-shadow: var(--lift);
+  transform: rotate(-1.4deg);
+}
+
+.note h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.note-items {
+  display: grid;
+  gap: 6px;
+  margin-block: 6px 8px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.note-items li {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.note-more {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The whole note opens the Life window, not just the words. */
+.note-more::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: minmax(40px, 76px) 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+}
+
+.deck-words {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.deck-title {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.deck-artist {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-all {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.deck-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.record {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--surface) 0 4%, transparent 5%),
+    linear-gradient(var(--art-2), var(--art-2)) center / 5% 26% no-repeat,
+    radial-gradient(circle, var(--art-3) 0 31%, transparent 32%),
+    conic-gradient(from 20deg, rgb(255 255 255 / 0.2), transparent 11% 45%, rgb(255 255 255 / 0.2) 50%, transparent 61% 95%, rgb(255 255 255 / 0.2)),
+    repeating-radial-gradient(circle, #14100f 0 1.5px, #2c2624 1.5px 3px);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  animation: spin 2.4s linear infinite paused;
+}
+
+[data-playing] .record,
+.record[data-playing] {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.play-button,
+.step-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.play-button {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.play-button:hover {
+  filter: brightness(1.08);
+}
+
+.step-button:hover {
+  background: var(--raised);
+}
+
+.play-button svg {
+  width: 18px;
+}
+
+.step-button svg {
+  width: 16px;
+}
+
+/* Smaller controls when the wallpaper column is narrow */
+@container (max-width: 380px) {
+  .deck {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .deck-buttons {
+    gap: 2px;
+  }
+
+  .deck .play-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .deck .step-button {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ---------- Dock ---------- */
+
+#dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+#dock:empty {
+  display: none; /* Until the page has loaded */
+}
+
+.dock-apps {
+  display: flex;
+}
+
+.dock-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+}
+
+.dock-button:hover {
+  background: var(--raised);
+}
+
+.dock-button > svg {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.15s;
+}
+
+.dock-button:hover > svg {
+  transform: translateY(-2px);
+}
+
+.dock-search > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dock-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: transparent;
+  transition: width 0.15s;
+}
+
+.dock-button[data-running]::after {
+  background: var(--muted);
+}
+
+.dock-button[data-front]::after {
+  width: 22px;
+  background: var(--accent);
+}
+
+.dock-label {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.1s;
+}
+
+/* Keeps the first label on screen when the dock fills a narrow window. */
+.dock-search .dock-label {
+  left: 0;
+  transform: none;
+}
+
+.dock-button:is(:hover, :focus-visible) .dock-label {
+  opacity: 1;
+}
+
+kbd {
+  font: inherit;
+  font-family: var(--mono);
+  opacity: 0.75;
+}
+
+.theme-switch {
+  display: flex;
+  margin-inline: 8px 14px;
+  padding-inline: 10px;
+  border-inline: 1px solid var(--line);
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.swatch[data-swatch='ember']::before {
+  background: radial-gradient(circle at 50% 66%, #ffd27a 0 24%, transparent 28%), linear-gradient(#4a211b 30%, #e8893a);
+}
+
+.swatch[data-swatch='midnight']::before {
+  background: radial-gradient(circle at 64% 34%, #eef5ff 0 18%, transparent 22%), linear-gradient(#0e2348 40%, #2f6c9f);
+}
+
+.swatch[data-swatch='paper']::before {
+  background: radial-gradient(circle at 42% 42%, #fffaf0 0 24%, transparent 28%), linear-gradient(#b9d0cf, #f6d3a6);
+}
+
+.swatch:hover::before {
+  scale: 1.15;
+}
+
+.swatch:has(:checked)::before {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swatch:has(:focus-visible)::before {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.clock {
+  display: grid;
+  font: 500 0.8125rem/1.35 var(--mono);
+  text-align: right;
+}
+
+.clock-date {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---------- Windows ---------- */
+
+#windows {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+  animation: window-in 0.14s ease-out;
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* On phones, pages slide in from the side. */
+@keyframes page-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* The first terminal is part of the page, so it's simply there. */
+.window.is-instant {
+  animation: none;
+}
+
+.window-body:focus-visible,
+.window-bar:focus-visible {
+  outline-offset: -3px;
+}
+
+.window[data-front] {
+  border-color: var(--accent);
+}
+
+.window-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: var(--bar);
+  padding-inline: 11px 5px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 4px 4px 0 0;
+  background: var(--raised);
+  touch-action: none;
+  user-select: none;
+}
+
+.window-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.window-title {
+  flex: 1;
+  margin-left: 8px;
+  overflow: hidden;
+  color: var(--muted);
+  font: 500 0.8125rem/1 var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window[data-front] .window-title {
+  color: var(--text);
+}
+
+.bar-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border-radius: 3px;
+  color: var(--muted);
+}
+
+.bar-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bar-button:hover {
+  background: var(--line);
+  color: var(--text);
+}
+
+.bar-button.is-close:hover {
+  background: var(--red);
+  color: var(--surface);
+}
+
+.bar-button.is-back {
+  display: none;
+}
+
+.window-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0 0 4px 4px;
+  container-type: inline-size;
+}
+
+.window[data-maximised] {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% - var(--dock-space)) !important;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.window.is-moving {
+  user-select: none;
+}
+
+.window-edge {
+  position: absolute;
+  touch-action: none;
+}
+
+.window[data-maximised] .window-edge {
+  display: none;
+}
+
+.edge-n,
+.edge-s {
+  inset-inline: 8px;
+  height: 8px;
+  cursor: ns-resize;
+}
+.edge-e,
+.edge-w {
+  inset-block: 8px;
+  width: 8px;
+  cursor: ew-resize;
+}
+.edge-n {
+  top: -6px;
+}
+.edge-s {
+  bottom: -6px;
+}
+.edge-e {
+  right: -6px;
+}
+.edge-w {
+  left: -6px;
+}
+.edge-ne,
+.edge-nw,
+.edge-se,
+.edge-sw {
+  width: 14px;
+  height: 14px;
+}
+.edge-ne {
+  top: -6px;
+  right: -6px;
+  cursor: nesw-resize;
+}
+.edge-sw {
+  bottom: -6px;
+  left: -6px;
+  cursor: nesw-resize;
+}
+.edge-nw {
+  top: -6px;
+  left: -6px;
+  cursor: nwse-resize;
+}
+.edge-se {
+  right: -6px;
+  bottom: -6px;
+  cursor: nwse-resize;
+}
+
+/* ---------- Video player ---------- */
+
+/* Above every window, because YouTube asks for the video to stay uncovered while it plays. */
+.video-player {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--dock-space) + 6px);
+  z-index: 60;
+  width: 362px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: window-in 0.14s ease-out;
+}
+
+/* On wide screens it fits beside the dock. */
+@media (min-width: 1440px) {
+  .video-player {
+    bottom: 16px;
+  }
+}
+
+.video-player .window-title {
+  color: var(--text);
+}
+
+/* At least 200 pixels tall, the smallest size YouTube allows. */
+.video-frame {
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: 0 0 4px 4px;
+  background: #000;
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Search ---------- */
+
+.launcher {
+  width: min(560px, calc(100vw - 32px));
+  margin: 14vh auto auto;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.launcher::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.launcher-input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font-size: 1.0625rem;
+  outline: none;
+}
+
+.launcher-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.launcher-results {
+  max-height: min(400px, 52vh);
+  padding: 6px;
+  overflow: auto;
+}
+
+.launcher-results:empty {
+  display: none;
+}
+
+.launcher-results li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.launcher-results li[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.result-kind {
+  color: var(--muted);
+  font: 400 0.8125rem/1 var(--mono);
+}
+
+li[aria-selected='true'] .result-kind {
+  color: inherit;
+}
+
+.launcher-nothing:not(:empty) {
+  padding: 18px;
+  color: var(--muted);
+}
+
+/* ---------- Short windows: keep the wallpaper tidy ---------- */
+
+@media (min-width: 768px) {
+  body {
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 620px) {
+  .pinned .polaroid:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 460px) {
+  .pinned {
+    display: none;
+  }
+}
+
+/* ---------- Phones: a scrolling home screen, and apps as full-screen pages ---------- */
+
+@media (max-width: 767px) {
+  html,
+  body {
+    height: auto;
+  }
+
+  body:has(.window[data-front]) {
+    overflow: hidden;
+  }
+
+  #dock {
+    display: none;
+  }
+
+  #home {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(12px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  }
+
+  .phone-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 4px 4px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .phone-bar .clock {
+    display: flex;
+    gap: 10px;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  .phone-bar .theme-switch {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .phone-bar .swatch {
+    width: 38px;
+    height: 44px;
+  }
+
+  .phone-search {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .phone-search svg {
+    width: 20px;
+  }
+
+  .intro {
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--lift);
+  }
+
+  .intro h1 {
+    color: var(--accent);
+    font-size: min(2.75rem, 100cqi / (var(--letters, 5) * 0.62));
+  }
+
+  .intro-title {
+    margin-top: 10px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .intro-words {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 10px 6px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: var(--lift);
+  }
+
+  .app-tile {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 10px 0 8px;
+    border-radius: 5px;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .app-tile svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .app-tile:active {
+    background: var(--raised);
+  }
+
+  .wall {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .pinned {
+    gap: 26px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 8px;
+  }
+
+  .polaroid {
+    width: min(100%, 180px);
+  }
+
+  .polaroid-name {
+    font-size: 0.8125rem;
+  }
+
+  .note {
+    order: 1;
+    margin-inline: 6px;
+    padding: 18px 20px;
+  }
+
+  .note-items,
+  .note-more {
+    font-size: 0.9375rem;
+  }
+
+  .deck {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .deck .play-button,
+  .deck .step-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .deck-words {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .step-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  #windows {
+    z-index: 50;
+  }
+
+  .window {
+    display: none;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: page-in 0.2s ease-out;
+  }
+
+  .window[data-front] {
+    display: flex;
+  }
+
+  .window-bar {
+    height: calc(52px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 12px 0 4px;
+    border-radius: 0;
+  }
+
+  .window-title {
+    font-size: 0.9375rem;
+  }
+
+  .bar-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bar-button.is-back {
+    display: grid;
+  }
+
+  .bar-button.is-back svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bar-button:is(.is-minimise, .is-maximise, .is-close),
+  .window-edge {
+    display: none;
+  }
+
+  .window-body {
+    border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* The video sits along the bottom, and everything else ends above it. */
+  body:has(.video-player) {
+    --video-space: calc(44px + max(200px, 56.25vw) + env(safe-area-inset-bottom));
+  }
+
+  .video-player {
+    inset: auto 0 0 !important;
+    width: auto;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+
+  .video-player .window-bar {
+    height: 44px;
+    padding: 0 0 0 14px;
+  }
+
+  .video-frame {
+    border-radius: 0;
+  }
+
+  body:has(.video-player) .window {
+    height: calc(100% - var(--video-space)) !important;
+  }
+
+  body:has(.video-player) #home {
+    padding-bottom: calc(var(--video-space) + 28px);
+  }
+
+  .launcher {
+    margin-top: 16px;
+  }
+
+  .launcher-results li {
+    padding-block: 13px;
+  }
+}

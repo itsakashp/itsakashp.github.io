@@ -1,0 +1,171 @@
+/* Three themes: the same view at dusk, at night and in the morning.
+   To add one, copy a block, rename it, then list it in js/theme.js and index.html. */
+
+:root {
+  --mono: 'IBM Plex Mono', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  --sans: 'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* Dusk: brown-black with amber, orange and soft green */
+:root,
+:root[data-theme='ember'] {
+  color-scheme: dark;
+
+  /* Windows and text */
+  --surface: #1f1814;
+  --raised: #2b211a;
+  --sunken: #17110e;
+  --line: #574536;
+  --text: #f2e6d0;
+  --muted: #c0ad90;
+  --accent: #f2b045;
+  --on-accent: #24190d;
+
+  /* Terminal colours */
+  --green: #b6c774;
+  --blue: #93c0b3;
+  --orange: #f3905a;
+  --red: #f58a74;
+
+  /* Wallpaper. --sky-ink is for text that sits straight on the sky. */
+  --sky-ink: #ffe8c7;
+  --sky-top: #1a1113;
+  --sky-mid: #5f2a1d;
+  --sky-low: #e8893a;
+  --disc: #ffd27a;
+  --glow: #ff9d45;
+  --disc-y: 446px;
+  --stars: 0.3;
+  --ridge-1: #b4572c;
+  --ridge-2: #7d3a23;
+  --ridge-3: #50271a;
+  --ridge-4: #321b14;
+  --ridge-5: #1b110e;
+  --shade: #35140d;
+  --snow: #ffcf94;
+
+  /* Paper things on the wallpaper */
+  --frame: #f3e8d3;
+  --frame-ink: #33271e;
+  --pin: #d9532f;
+  --note: #f0c25a;
+  --note-ink: #2b2013;
+  --plank: #7a4b2c;
+
+  /* Drawn covers and portraits */
+  --art-1: #2a1a14;
+  --art-2: #b9502b;
+  --art-3: #f2b045;
+  --art-4: #f5e3c0;
+  --art-5: #7d8f4c;
+
+  --shadow: 0 20px 48px rgb(10 4 2 / 0.55);
+  --lift: 0 6px 16px rgb(10 4 2 / 0.4);
+}
+
+/* Night: deep navy with cyan and Arch blue */
+:root[data-theme='midnight'] {
+  color-scheme: dark;
+
+  --surface: #101a2c;
+  --raised: #18253c;
+  --sunken: #0b1322;
+  --line: #34476a;
+  --text: #dfe9f7;
+  --muted: #a0b2cd;
+  --accent: #55bdf2;
+  --on-accent: #06182a;
+
+  --green: #8fdcae;
+  --blue: #7fb4f5;
+  --orange: #f2b880;
+  --red: #f58d9c;
+
+  --sky-ink: #e4f0ff;
+  --sky-top: #050a18;
+  --sky-mid: #0e2348;
+  --sky-low: #2f6c9f;
+  --disc: #eef5ff;
+  --glow: #7fbcf0;
+  --disc-y: 70px;
+  --stars: 1;
+  --ridge-1: #2c5b87;
+  --ridge-2: #1e4169;
+  --ridge-3: #152e4e;
+  --ridge-4: #0d1e37;
+  --ridge-5: #070f1f;
+  --shade: #050d1c;
+  --snow: #cfe6ff;
+
+  --frame: #dfe8f3;
+  --frame-ink: #1a2740;
+  --pin: #1793d1;
+  --note: #9adcf2;
+  --note-ink: #0c2233;
+  --plank: #2d4568;
+
+  --art-1: #0b1830;
+  --art-2: #1f6aa3;
+  --art-3: #55bdf2;
+  --art-4: #e2eefb;
+  --art-5: #3a9d95;
+
+  --shadow: 0 20px 48px rgb(1 4 12 / 0.6);
+  --lift: 0 6px 16px rgb(1 4 12 / 0.45);
+}
+
+/* Morning: cream with ink blue and red pencil */
+:root[data-theme='paper'] {
+  color-scheme: light;
+
+  --surface: #fbf6ea;
+  --raised: #f0e8d6;
+  --sunken: #fefbf3;
+  --line: #c9bca2;
+  --text: #302d28;
+  --muted: #655d4f;
+  --accent: #2a5b85;
+  --on-accent: #fdf9ef;
+
+  --green: #4c6a2a;
+  --blue: #2a5b85;
+  --orange: #a1471f;
+  --red: #a93636;
+
+  --sky-ink: #2b3a3c;
+  --sky-top: #c9dad9;
+  --sky-mid: #eae6d8;
+  --sky-low: #fbe3c6;
+  --disc: #fffaf0;
+  --glow: #ffd9a8;
+  --disc-y: 72px;
+  --stars: 0;
+  --ridge-1: #c5cfc8;
+  --ridge-2: #a2b4ad;
+  --ridge-3: #80978f;
+  --ridge-4: #5f7871;
+  --ridge-5: #435a53;
+  --shade: #5d7570;
+  --snow: #ffffff;
+
+  --frame: #fffdf7;
+  --frame-ink: #33302a;
+  --pin: #b8432f;
+  --note: #f7df83;
+  --note-ink: #38301a;
+  --plank: #b08a5c;
+
+  --art-1: #33403f;
+  --art-2: #a8543c;
+  --art-3: #dba63f;
+  --art-4: #fbf3df;
+  --art-5: #6c8f86;
+
+  --shadow: 0 18px 40px rgb(70 58 36 / 0.28);
+  --lift: 0 5px 14px rgb(70 58 36 / 0.24);
+}
+
+/* Cream shapes would vanish against the cream dock, so icons use a darker shade there. */
+:root[data-theme='paper'] :is(.dock-button, .app-tile, .window-icon) {
+  --art-4: #9fb5ae;
+}

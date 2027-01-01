@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Checking…</title>
+    <link rel="stylesheet" href="../css/themes.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <style>
+      body {
+        max-width: 760px;
+        margin-inline: auto;
+        padding: 40px 24px 80px;
+        background: var(--surface);
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        margin: 32px 0 8px;
+        font-size: 1.25rem;
+      }
+      li {
+        padding: 5px 0 5px 28px;
+        text-indent: -28px;
+      }
+      li::before {
+        display: inline-block;
+        width: 28px;
+        color: var(--green);
+        content: '✓';
+        text-indent: 0;
+      }
+      li.failed::before {
+        color: var(--red);
+        content: '✗';
+      }
+      li.failed small {
+        display: block;
+        color: var(--red);
+        font-family: var(--mono);
+        text-indent: 0;
+        white-space: pre-wrap;
+      }
+      li.note::before {
+        color: var(--muted);
+        content: '•';
+      }
+    </style>
+    <script type="module" src="tests.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 id="summary" role="status">Checking…</h1>
+      <p><a href="../">Back to the site</a></p>
+      <div id="results"></div>
+    </main>
+  </body>
+</html>
